@@ -1,0 +1,28 @@
+# Render Blueprint: New → Blueprint → pick this repo. You'll be asked for the two secrets below.
+services:
+  - type: web
+    name: marketing-ops-agent
+    runtime: node
+    plan: free
+    region: frankfurt
+    buildCommand: npm ci
+    startCommand: npm start
+    healthCheckPath: /healthz
+    autoDeploy: true
+    envVars:
+      - key: NODE_VERSION
+        value: "22"
+      - key: LLM_MODEL
+        value: gemini-3.5-flash-lite
+      - key: LLM_FALLBACK_MODEL
+        value: gemini-3.1-flash-lite
+      - key: GEMINI_API
+        value: interactions
+      - key: LLM_THINKING
+        value: low
+      - key: RATE_LIMIT_PER_HOUR
+        value: "40"
+      - key: GEMINI_API_KEY
+        sync: false
+      - key: DEMO_PASSWORD
+        sync: false

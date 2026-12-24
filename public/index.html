@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Marketing Ops Agent</title>
+    <link rel="icon" type="image/svg+xml" href="/logo.svg" />
+    <link rel="stylesheet" href="/style.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <a class="brand" href="#/ask" aria-label="Marketing Ops Agent — home">
+        <img class="logo" src="/logo.svg" alt="" width="34" height="34" />
+        <span class="brand-text"><span class="brand-name">Ops Agent</span><span class="brand-sub">Demo data</span></span>
+      </a>
+      <nav class="nav" id="nav">
+        <a href="#/ask" data-tab="ask">Ask</a>
+        <a href="#/creatives" data-tab="creatives">Creatives</a>
+        <a href="#/analyst" data-tab="analyst">Analyst requests <span class="pill" id="open-count" hidden></span></a>
+        <a href="#/team" data-tab="team">Team terms</a>
+        <a href="#/insights" data-tab="insights">Usage</a>
+      </nav>
+      <button class="who" id="who" title="Your name is shown on requests sent to the analyst">Set your name</button>
+    </header>
+    <main id="view"></main>
+    <script src="/vendor/marked.js"></script>
+    <script type="module" src="/app.js"></script>
+  </body>
+</html>

@@ -1,0 +1,22 @@
+#!/usr/bin/env bash
+# Entry point: ./ask "question"  (see README for subcommands)
+set -euo pipefail
+DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+
+# node:sqlite needs Node >= 22.13. Fall back to a Homebrew node@22 if the default node is older.
+need_major=22; need_minor=13
+ver_ok() { "$1" -e "const [a,b]=process.versions.node.split('.').map(Number);process.exit(a>$need_major||(a===$need_major&&b>=$need_minor)?0:1)" 2>/dev/null; }
+NODE_BIN="$(command -v node || true)"
+if [[ -z "$NODE_BIN" ]] || ! ver_ok "$NODE_BIN"; then
+  for c in /opt/homebrew/opt/node@22/bin/node /usr/local/opt/node@22/bin/node; do
+    if [[ -x "$c" ]] && ver_ok "$c"; then NODE_BIN="$c"; break; fi
+  done
+fi
+if [[ -z "$NODE_BIN" ]] || ! ver_ok "$NODE_BIN"; then
+  echo "Node >= 22.13 is required (found: $(node --version 2>/dev/null || echo none))." >&2
+  exit 1
+fi
+
+export NODE_OPTIONS="${NODE_OPTIONS:-} --disable-warning=ExperimentalWarning"
+cd "$DIR"
+exec "$NODE_BIN" --import tsx "$DIR/src/cli.ts" "$@"

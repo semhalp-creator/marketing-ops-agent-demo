@@ -1,0 +1,31 @@
+{
+  "name": "marketing-ops-agent",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.13"
+  },
+  "scripts": {
+    "ask": "./ask",
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit",
+    "eval": "node --disable-warning=ExperimentalWarning --import tsx evals/run.ts",
+    "backtest": "node --disable-warning=ExperimentalWarning --import tsx scripts/backtest.ts",
+    "ui": "node --disable-warning=ExperimentalWarning --import tsx src/server.ts",
+    "start": "node --disable-warning=ExperimentalWarning --import tsx src/server.ts",
+    "data": "node --disable-warning=ExperimentalWarning --import tsx scripts/make-data.ts"
+  },
+  "dependencies": {
+    "@ai-sdk/google": "^4.0.121",
+    "ai": "^7.0.173",
+    "marked": "^18.2.0",
+    "tsx": "^4.23.15",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.6",
+    "typescript": "^7.0.2",
+    "vitest": "^5.1.0"
+  }
+}

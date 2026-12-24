@@ -1,0 +1,9 @@
+node_modules/
+.env
+.data/
+out/
+evals/results/*.json
+!evals/results/.gitkeep
+*.pdf
+.DS_Store
+
